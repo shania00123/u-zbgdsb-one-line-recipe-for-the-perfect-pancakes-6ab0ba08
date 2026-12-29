@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Fold the White In Last — make.fun entry for u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08.
 
+Technique in one line: rested buttermilk batter, whipped egg white folded in
+last for lift, small scoops fried medium-low until bubbles pop, brief flip.
+
 Writes the single judged line to /output/entry.txt. The line was chosen by a
 local LAWAN-ADU rival duel scored on the published judge brief (see DUEL.md):
 
