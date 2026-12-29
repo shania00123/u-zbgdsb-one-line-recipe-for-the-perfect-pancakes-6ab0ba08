@@ -16,15 +16,21 @@ ENTRY = 'Rest 10 min: 125g flour, 2 tsp baking powder, ½ tsp soda, 180ml butter
 CAP = 200
 
 
-def main() -> None:
+def _check_gate(entry: str) -> None:
     # Gate guard: the sealed scorer accepts 1-200 characters of UTF-8
     # text on one line. Fail loudly here rather than shipping invalid.
-    assert 1 <= len(ENTRY) <= CAP, f"entry is {len(ENTRY)} chars, gate needs 1-{CAP}"
-    assert "\n" not in ENTRY, "entry must be a single line"
+    assert 1 <= len(entry) <= CAP, f"entry is {len(entry)} chars, gate needs 1-{CAP}"
+    assert "\n" not in entry, "entry must be a single line"
+
+
+def main() -> None:
+    _check_gate(ENTRY)
     out = Path("/output")
     out.mkdir(parents=True, exist_ok=True)
     # No trailing newline: the gate counts the file's characters.
-    (out / "entry.txt").write_text(ENTRY, encoding="utf-8")
+    target = out / "entry.txt"
+    target.write_text(ENTRY, encoding="utf-8")
+    assert target.read_text(encoding="utf-8") == ENTRY, "written entry mismatch"
 
 
 if __name__ == "__main__":
